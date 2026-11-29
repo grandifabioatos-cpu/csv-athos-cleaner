@@ -6,7 +6,7 @@ from fastapi.responses import StreamingResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
-from app.services.cleaner import CSVProcessor
+from .services.cleaner import CSVProcessor
 
 # Correzione percorsi: BASE_DIR punta alla cartella principale "csv-athos-cleaner"
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
@@ -58,3 +58,4 @@ async def clean(file: UploadFile = File(...), rules: str = Form("")):
 if __name__ == "__main__":
     import uvicorn
     uvicorn.run("app.main:app", host="0.0.0.0", port=8000, reload=True)
+
