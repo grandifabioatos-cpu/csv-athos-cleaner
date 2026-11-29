@@ -1,28 +1,25 @@
-﻿import io
-import os
-import pandas as pd
+﻿import os
+import io
 from pathlib import Path
 from fastapi import FastAPI, File, UploadFile, Form, Request
-from fastapi.responses import StreamingResponse
+from fastapi.responses import StreamingResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
-# Percorsi assoluti basati sulla posizione di questo file
-BASE_DIR = Path(__file__).parent.parent
-FRONTEND_DIR = BASE_DIR / "frontend"
-STATIC_DIR = FRONTEND_DIR / "static"
-TEMPLATES_DIR = FRONTEND_DIR / "templates"
+from app.services.cleaner import CSVProcessor
 
-app = FastAPI(title="CSV Cleaner Pro", version="1.0.0")
+# Correzione percorsi: BASE_DIR punta alla cartella principale "csv-athos-cleaner"
+BASE_DIR = Path(__file__).resolve().parent.parent.parent
+STATIC_DIR = BASE_DIR / "frontend" / "static"
+TEMPLATES_DIR = BASE_DIR / "frontend" / "templates"
 
-# Mount static files con percorso assoluto
+app = FastAPI(title="CSV Athos Cleaner", version="2.0.0")
+
 app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
-
-# Templates con percorso assoluto
 templates = Jinja2Templates(directory=str(TEMPLATES_DIR))
 
 @app.get("/")
-async def root(request: Request):
+async def home(request: Request):
     return templates.TemplateResponse("index.html", {"request": request})
 
 @app.get("/privacy")
@@ -33,52 +30,31 @@ async def privacy(request: Request):
 async def terms(request: Request):
     return templates.TemplateResponse("terms.html", {"request": request})
 
-@app.post("/clean")
-async def clean_csv(file: UploadFile = File(...), rules: str = Form("default")):
-    try:
-        # Validazione base
-        if not file.filename.endswith('.csv'):
-            return {"error": "Solo file CSV sono accettati"}
-        
-        contents = await file.read()
-        
-        # Limite dimensione: 10MB
-        if len(contents) > 10 * 1024 * 1024:
-            return {"error": "File troppo grande. Massimo 10MB."}
-        
-        try:
-            df = pd.read_csv(io.BytesIO(contents))
-        except UnicodeDecodeError:
-            df = pd.read_csv(io.BytesIO(contents), encoding='latin-1')
+@app.post("/api/clean")
+async def clean(file: UploadFile = File(...), rules: str = Form("")):
+    content = await file.read()
 
-        if "remove_duplicates" in rules:
-            df = df.drop_duplicates()
-            
-        if "strip_spaces" in rules:
-            for col in df.select_dtypes(include=['object']).columns:
-                df[col] = df[col].str.strip()
-                
-        if "fix_dates" in rules:
-            for col in df.columns:
-                if 'date' in col.lower() or 'data' in col.lower():
-                    try:
-                        df[col] = pd.to_datetime(df[col], errors='coerce')
-                    except:
-                        pass
+    error = CSVProcessor.validate_file(content, file.filename)
+    if error:
+        return JSONResponse(status_code=400, content={"error": error})
 
-        output_buffer = io.StringIO()
-        df.to_csv(output_buffer, index=False)
-        output_buffer.seek(0)
+    rule_list = [r.strip() for r in rules.split(",") if r.strip()]
+    result = CSVProcessor.process(content, rule_list)
 
-        return StreamingResponse(
-            io.BytesIO(output_buffer.getvalue().encode('utf-8')),
-            media_type="text/csv",
-            headers={"Content-Disposition": f"attachment; filename=cleaned_{file.filename}"}
-        )
+    if not result["success"]:
+        return JSONResponse(status_code=500, content={"error": result["error"]})
 
-    except Exception as e:
-        return {"error": str(e)}
+    response = StreamingResponse(
+        io.BytesIO(result["data"].encode('utf-8')),
+        media_type="text/csv",
+        headers={
+            "Content-Disposition": f"attachment; filename=ATHOS_cleaned_{file.filename}",
+            "X-Athos-Stats": str(result["stats"]),
+            "X-Athos-Preview": str(result["preview"])
+        }
+    )
+    return response
 
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run(app, host="0.0.0.0", port=8000)
+    uvicorn.run("app.main:app", host="0.0.0.0", port=8000, reload=True)
