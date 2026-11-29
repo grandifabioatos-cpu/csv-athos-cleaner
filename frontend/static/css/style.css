@@ -1,0 +1,105 @@
+﻿:root {
+    --primary: #6366f1;
+    --primary-dark: #4f46e5;
+    --bg-gradient: linear-gradient(135deg, #f0f9ff 0%, #e0e7ff 100%);
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg-gradient);
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 5%;
+    background: rgba(255,255,255,0.8);
+    backdrop-filter: blur(10px);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.nav-brand { font-weight: 700; font-size: 1.2rem; color: var(--primary); }
+.nav-links a { text-decoration: none; color: var(--text-main); margin-left: 2rem; font-weight: 500; transition: color 0.2s; }
+.nav-links a:hover { color: var(--primary); }
+.btn-outline { border: 1px solid var(--primary); padding: 0.5rem 1rem; border-radius: 8px; }
+
+.container { max-width: 700px; margin: 3rem auto; padding: 0 20px; flex: 1; }
+
+.hero-text { text-align: center; margin-bottom: 2rem; }
+.hero-text h1 { font-size: 2.5rem; margin-bottom: 1rem; letter-spacing: -0.02em; }
+.hero-text p { color: var(--text-muted); font-size: 1.1rem; line-height: 1.6; }
+
+.cleaner-card {
+    background: white;
+    border-radius: 24px;
+    padding: 2.5rem;
+    box-shadow: 0 25px 50px -12px rgba(0,0,0,0.1);
+    border: 1px solid rgba(255,255,255,0.5);
+}
+
+.upload-area {
+    border: 2px dashed #cbd5e1;
+    border-radius: 16px;
+    padding: 3rem 2rem;
+    text-align: center;
+    margin-bottom: 2rem;
+    transition: all 0.3s ease;
+    background: #f8fafc;
+}
+
+.upload-area:hover, .upload-area.dragover { border-color: var(--primary); background: #eef2ff; }
+.upload-icon { font-size: 2.5rem; display: block; margin-bottom: 1rem; }
+.file-info { display: block; margin-top: 0.5rem; font-size: 0.9rem; color: var(--primary); font-weight: 600; }
+
+.rules-section h3 { font-size: 1rem; margin-bottom: 1rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+.checkbox-group { display: flex; flex-direction: column; gap: 0.8rem; margin-bottom: 2rem; }
+.custom-checkbox { display: flex; align-items: center; gap: 0.8rem; cursor: pointer; font-size: 0.95rem; }
+.custom-checkbox input { width: 18px; height: 18px; accent-color: var(--primary); }
+
+.btn-primary {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 1rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 12px;
+    cursor: pointer;
+    width: 100%;
+    transition: all 0.2s;
+}
+.btn-primary:hover { background: var(--primary-dark); transform: translateY(-2px); box-shadow: 0 10px 25px -5px rgba(99,102,241,0.4); }
+.btn-primary:disabled { opacity: 0.7; cursor: not-allowed; transform: none; }
+
+.trust-badge { text-align: center; margin-top: 1.5rem; font-size: 0.85rem; color: var(--text-muted); }
+
+.status-box { margin-top: 1.5rem; padding: 1rem; border-radius: 12px; text-align: center; animation: fadeIn 0.3s ease; }
+.loading { background: #fef3c7; color: #92400e; }
+.success { background: #dcfce7; color: #166534; }
+.spinner { width: 24px; height: 24px; border: 3px solid #fbbf24; border-top-color: transparent; border-radius: 50%; animation: spin 1s linear infinite; margin: 0 auto 0.5rem; }
+
+.footer { text-align: center; padding: 2rem; color: var(--text-muted); font-size: 0.9rem; margin-top: auto; }
+.footer-links a { color: var(--text-muted); text-decoration: none; margin: 0 0.5rem; }
+.footer-links a:hover { color: var(--primary); }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+@media (max-width: 600px) {
+    .hero-text h1 { font-size: 1.8rem; }
+    .cleaner-card { padding: 1.5rem; }
+    .navbar { flex-direction: column; gap: 1rem; }
+    .nav-links { margin-left: 0; }
+    .nav-links a { margin: 0 0.5rem; }
+}

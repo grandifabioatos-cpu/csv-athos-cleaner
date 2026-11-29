@@ -1,0 +1,93 @@
+﻿<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSV Athos Cleaner | Precision Data Processing</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/athos.css">
+</head>
+<body>
+    <nav class="athos-nav">
+        <div class="logo">⚔️ ATHOS <span class="logo-sub">CLEANER</span></div>
+        <div class="nav-actions">
+            <a href="#features">Funzionalità</a>
+            <a href="/privacy">Privacy</a>
+            <button class="btn-cta">Inizia Gratis</button>
+        </div>
+    </nav>
+
+    <main class="hero-section">
+        <div class="hero-content">
+            <h1>Pulizia Dati di <span class="gradient-text">Precisione Militare</span></h1>
+            <p>Trasforma CSV caotici in dataset perfetti in secondi. Rimuovi duplicati, correggi encoding, standardizza date. Zero errori, massima velocità.</p>
+        </div>
+
+        <div class="processor-card" id="processorCard">
+            <!-- Stato Iniziale -->
+            <div id="uploadState">
+                <div class="dropzone" id="dropzone">
+                    <input type="file" id="fileInput" accept=".csv" hidden>
+                    <label for="fileInput" class="dropzone-label">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                        <span><strong>Trascina il tuo CSV</strong> o clicca per selezionare</span>
+                        <small>Max 10MB • Elaborazione locale sicura</small>
+                    </label>
+                </div>
+                <div class="rules-grid">
+                    <label class="rule-card active">
+                        <input type="checkbox" name="rules" value="remove_duplicates" checked>
+                        <div class="rule-icon">🔄</div>
+                        <div class="rule-info">
+                            <strong>Deduplicazione</strong>
+                            <span>Rimuove righe identiche</span>
+                        </div>
+                    </label>
+                    <label class="rule-card active">
+                        <input type="checkbox" name="rules" value="strip_spaces" checked>
+                        <div class="rule-icon">✂️</div>
+                        <div class="rule-info">
+                            <strong>Pulizia Spazi</strong>
+                            <span>Elimina whitespace extra</span>
+                        </div>
+                    </label>
+                    <label class="rule-card">
+                        <input type="checkbox" name="rules" value="fix_dates">
+                        <div class="rule-icon">📅</div>
+                        <div class="rule-info">
+                            <strong>Standard Date</strong>
+                            <span>Formato YYYY-MM-DD</span>
+                        </div>
+                    </label>
+                </div>
+                <button id="processBtn" class="btn-process" disabled>
+                    <span class="btn-label">Avvia Pulizia Athos</span>
+                    <span class="btn-loader" style="display:none">Elaborazione...</span>
+                </button>
+            </div>
+
+            <!-- Stato Risultato -->
+            <div id="resultState" style="display:none">
+                <div class="success-header">
+                    <div class="check-circle">✓</div>
+                    <h2>Dati Puliti con Successo</h2>
+                </div>
+                <div class="stats-grid" id="statsGrid"></div>
+                <div class="preview-section">
+                    <h3>Anteprima Dati</h3>
+                    <div class="table-wrapper" id="previewTable"></div>
+                </div>
+                <button id="downloadBtn" class="btn-download">⬇ Scarica CSV Pulito</button>
+                <button id="resetBtn" class="btn-reset">Pulisci un altro file</button>
+            </div>
+        </div>
+    </main>
+
+    <footer class="athos-footer">
+        <p>&copy; 2026 CSV Athos Cleaner. Precisione garantita.</p>
+    </footer>
+
+    <script src="/static/js/athos.js"></script>
+</body>
+</html>
