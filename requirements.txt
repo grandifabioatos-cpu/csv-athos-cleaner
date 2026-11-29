@@ -5,3 +5,4 @@ pandas>=2.2.0
 fastapi
 uvicorn
 python-multipart
+jinja2
