@@ -20,15 +20,15 @@ templates = Jinja2Templates(directory=str(TEMPLATES_DIR))
 
 @app.get("/")
 async def home(request: Request):
-    return templates.TemplateResponse("index.html", {"request": request})
+    return templates.TemplateResponse(request, "index.html", {"request": request})
 
 @app.get("/privacy")
 async def privacy(request: Request):
-    return templates.TemplateResponse("privacy.html", {"request": request})
+    return templates.TemplateResponse(request, "privacy.html", {"request": request})
 
 @app.get("/terms")
 async def terms(request: Request):
-    return templates.TemplateResponse("terms.html", {"request": request})
+    return templates.TemplateResponse(request, "terms.html", {"request": request})
 
 @app.post("/api/clean")
 async def clean(file: UploadFile = File(...), rules: str = Form("")):
@@ -58,4 +58,5 @@ async def clean(file: UploadFile = File(...), rules: str = Form("")):
 if __name__ == "__main__":
     import uvicorn
     uvicorn.run("app.main:app", host="0.0.0.0", port=8000, reload=True)
+
 
